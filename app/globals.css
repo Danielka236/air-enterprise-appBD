@@ -1,26 +1,161 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #060d13;
+  --background-soft: #0b1923;
+  --panel: rgba(9, 22, 31, 0.9);
+  --panel-strong: #112635;
+  --panel-muted: rgba(17, 38, 52, 0.82);
+  --field: rgba(4, 12, 18, 0.72);
+  --field-strong: rgba(13, 32, 45, 0.94);
+  --foreground: #f2f7f8;
+  --foreground-muted: #a9bfca;
+  --line: rgba(173, 211, 225, 0.16);
+  --accent: #62d0df;
+  --accent-strong: #329eb7;
+  --signal: #f4b84f;
+  --success: #72d6ae;
+  --danger: #ff847c;
+  --shadow: 0 28px 100px rgba(1, 6, 10, 0.62);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-space-grotesk);
+  --font-mono: var(--font-ibm-plex-mono);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-space-grotesk), sans-serif;
+  background-image:
+    radial-gradient(circle at 10% 12%, rgba(98, 208, 223, 0.18), transparent 23%),
+    radial-gradient(circle at 88% 16%, rgba(244, 184, 79, 0.13), transparent 21%),
+    radial-gradient(circle at 68% 84%, rgba(75, 123, 255, 0.08), transparent 30%),
+    linear-gradient(160deg, #060d13 0%, #0a1720 44%, #07111a 100%);
+  min-height: 100vh;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(circle at center, black 48%, transparent 100%);
+  opacity: 0.45;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: rgba(86, 193, 217, 0.24);
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(86, 193, 217, 0.32);
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(86, 193, 217, 0.48);
+  background-clip: padding-box;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+input,
+select,
+textarea,
+[role="button"] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+input,
+select,
+textarea {
+  caret-color: var(--accent);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: rgba(242, 247, 248, 0.36);
+}
+
+input:disabled,
+select:disabled,
+textarea:disabled,
+button:disabled {
+  filter: saturate(0.75);
+}
+
+select {
+  color-scheme: dark;
+}
+
+select option,
+select optgroup {
+  color: var(--foreground);
+  background-color: #10212e;
+}
+
+select option:checked {
+  background-color: #236b82;
+  color: #f7fbfd;
+}
+
+a {
+  color: inherit;
+}
+
+.glass-panel {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.014)),
+    var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(22px);
+  position: relative;
+}
+
+.glass-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.025);
+}
+
+.signal-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+  background-size: 34px 34px;
 }
